@@ -67,7 +67,7 @@ dev = [
     "pytest-xdist==3.8.0",
     "redis==8.1.0",
     "towncrier==26.9.0",
-    "types-mock==5.2.0.20260518",
+    "types-mock==5.2.0.20261122",
 ]
 release = [
     "tbump==6.11.0",
