@@ -60,7 +60,7 @@ dev = [
     "mirakuru==3.1.0",
     "mock==5.2.0",
     "mypy==2.4.1; implementation_name=='cpython'",
-    "packaging==26.3",
+    "packaging==26.4",
     "port-for==1.1.1",
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
