@@ -37,10 +37,9 @@ def get_config(request: FixtureRequest) -> RedisConfig:
         return request.config.getoption(option_name) or request.config.getini(option_name)
 
     port = get_conf_option("port")
+    redis_modules = []
     if modules := get_conf_option("modules"):
-        modules = modules.split(",")
-    else:
-        modules = []
+        redis_modules = modules.split(",")
     return RedisConfig(
         host=get_conf_option("host"),
         port=int(port) if port else None,
@@ -57,6 +56,6 @@ def get_config(request: FixtureRequest) -> RedisConfig:
         syslog=bool(get_conf_option("syslog")),
         decode=bool(get_conf_option("decode")),
         datadir=get_conf_option("datadir"),
-        modules=modules,
+        modules=redis_modules,
         options=get_conf_option("options") or [],
     )

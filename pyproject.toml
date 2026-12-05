@@ -95,6 +95,7 @@ select = [
     "I",   # isort
     "LOG", # flake8-logging
     "PYI", # flake8-pyi
+    "SIM", # flake8-simplify
     "T20", # flake8-print
     "UP",  # pyupgrade
 ]
