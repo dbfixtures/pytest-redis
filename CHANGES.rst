@@ -3,6 +3,24 @@ CHANGELOG
 
 .. towncrier release notes start
 
+pytest-redis 5.1.1 (2026-12-07)
+===============================
+
+Bugfixes
+--------
+
+- Configure Redis ACL user when ``username`` is provided to ``redis_proc``, enabling authentication for client fixtures. (`#1105 <https://github.com/dbfixtures/pytest-redis/issues/1105>`__)
+
+
+Miscellaneus
+------------
+
+- Enable Ruff ``SIM`` (flake8-simplify) lint rules. (`#1030 <https://github.com/dbfixtures/pytest-redis/issues/1030>`__)
+- Move mypy configuration into pyproject.toml. (`#1062 <https://github.com/dbfixtures/pytest-redis/issues/1062>`__)
+- Raise ``MIN_SUPPORTED_VERSION`` from Redis 2.6 to 6.2, matching the oldest upstream-supported and tested Redis release. (`#1121 <https://github.com/dbfixtures/pytest-redis/issues/1121>`__)
+- Enabled ``G``, ``LOG``, and ``T20`` ruff lint rule groups. (`#1139 <https://github.com/dbfixtures/pytest-redis/issues/1139>`__)
+
+
 pytest-redis 5.1.0 (2026-11-07)
 ===============================
 

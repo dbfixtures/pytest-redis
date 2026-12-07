@@ -1,1 +1,0 @@
-Move mypy configuration into pyproject.toml.
