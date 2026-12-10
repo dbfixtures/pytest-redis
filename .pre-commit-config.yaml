@@ -39,7 +39,7 @@ repos:
         additional_dependencies: [sphinx, toml]
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: 02ef6d1c28994054a843e58604e1a343faa42987  # frozen: v2.31.2
+    rev: 6047d757bd7d8cf96bb6abdad75b15edd93f489b  # frozen: v2.31.4
     hooks:
       - id: pyproject-fmt
 
