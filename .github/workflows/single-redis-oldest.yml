@@ -47,22 +47,22 @@ jobs:
           path: ~/redis
           key: redis-${{ hashFiles('.download-redis.sh') }}
       - name: Set up uv with python ${{ matrix.python-version }}
-        uses: fizyk/actions-reuse/.github/actions/uv-setup@ff2f7e23d38b359dfb78c6c8046e60a4db143f26 # v5.12.3
+        uses: fizyk/actions-reuse/.github/actions/uv-setup@e3d6fc46f2626b76e37dca181bc929e2c2c3d7af # v5.12.4
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install oldest supported versions
-        uses: fizyk/actions-reuse/.github/actions/uv-pip@ff2f7e23d38b359dfb78c6c8046e60a4db143f26 # v5.12.3
+        uses: fizyk/actions-reuse/.github/actions/uv-pip@e3d6fc46f2626b76e37dca181bc929e2c2c3d7af # v5.12.4
         with:
           requirements: oldest/requirements.txt
       - name: Run test on Redis ${{ matrix.redis-version }}
-        uses: fizyk/actions-reuse/.github/actions/uv-pytest-coverage@ff2f7e23d38b359dfb78c6c8046e60a4db143f26 # v5.12.3
+        uses: fizyk/actions-reuse/.github/actions/uv-pytest-coverage@e3d6fc46f2626b76e37dca181bc929e2c2c3d7af # v5.12.4
         with:
           pytest-opts: -c pyproject.oldest.toml -p no:xdist --redis-exec=$HOME/redis/redis-${{ matrix.redis-version }}/src/redis-server
           data-file: .coverage.serial
           output-file: coverage-serial.xml
 
       - name: Run xdist test on Redis ${{ matrix.redis-version }}
-        uses: fizyk/actions-reuse/.github/actions/uv-pytest-coverage@ff2f7e23d38b359dfb78c6c8046e60a4db143f26 # v5.12.3
+        uses: fizyk/actions-reuse/.github/actions/uv-pytest-coverage@e3d6fc46f2626b76e37dca181bc929e2c2c3d7af # v5.12.4
         with:
           pytest-opts: -c pyproject.oldest.toml -n auto --max-worker-restart=0 --redis-exec=$HOME/redis/redis-${{ matrix.redis-version }}/src/redis-server
           coverage-config: .coveragerc
